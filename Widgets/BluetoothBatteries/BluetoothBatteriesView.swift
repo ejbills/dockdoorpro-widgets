@@ -37,7 +37,9 @@ struct BluetoothBatteriesView: View {
     private var extendedLayout: some View {
         let list = Array(model.devices.prefix(3))
         return Group {
-            if isVertical {
+            if list.isEmpty {
+                compactLayout   // same "--" placeholder as the single slot, instead of a blank tile
+            } else if isVertical {
                 VStack(spacing: dim * WidgetMetrics.spacingScale) { ForEach(list) { mini($0, size: dim * 0.42) } }
             } else {
                 HStack(spacing: dim * 0.08) { ForEach(list) { mini($0, size: dim * 0.62) } }
