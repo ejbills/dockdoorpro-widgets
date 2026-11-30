@@ -48,8 +48,12 @@ final class BluetoothBatteriesModel: NSObject, CBCentralManagerDelegate, CBPerip
     var lowest: BluetoothBatteryDevice? { devices.min(by: { $0.percent < $1.percent }) }
 
     /// Throttled sampling: refreshes at most once per `minimumInterval` seconds.
+    /// While nothing has been found yet (right after login, before mice and
+    /// keyboards have connected) it retries every 15 seconds instead, so the
+    /// tile doesn't sit empty for minutes after a restart.
     func tick(minimumInterval: TimeInterval = 120) {
-        guard Date().timeIntervalSince(lastRefresh) >= minimumInterval else { return }
+        let wait = devices.isEmpty ? min(minimumInterval, 15) : minimumInterval
+        guard Date().timeIntervalSince(lastRefresh) >= wait else { return }
         lastRefresh = Date()
         if central == nil {
             central = CBCentralManager(delegate: self, queue: nil)   // first use: macOS may ask for permission
