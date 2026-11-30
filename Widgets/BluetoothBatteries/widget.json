@@ -1,0 +1,18 @@
+{
+    "id": "bluetooth-batteries",
+    "name": "Bluetooth Batteries",
+    "author": "rebdeg",
+    "description": "Battery levels of Bluetooth devices, including BLE devices like the MX Master, read in-process",
+    "iconSymbol": "battery.75percent",
+    "orientations": [
+        "horizontal",
+        "vertical"
+    ],
+    "principalClass": "BluetoothBatteriesPlugin",
+    "sources": [
+        "BluetoothBatteriesPlugin.swift",
+        "BluetoothBatteriesModel.swift",
+        "BluetoothBatteriesView.swift",
+        "BluetoothBatteriesPanelView.swift"
+    ]
+}
