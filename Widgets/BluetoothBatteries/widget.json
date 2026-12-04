@@ -2,7 +2,7 @@
     "id": "bluetooth-batteries",
     "name": "Bluetooth Batteries",
     "author": "rebdeg",
-    "description": "Battery levels of all your Bluetooth devices, including mice and keyboards the built-in widget misses, like the Logitech MX Master and Keychron.",
+    "description": "Battery levels of all your Bluetooth devices, including mice and keyboards the built-in widget misses, like the Logitech MX Master and Keychron (also on its 2.4 GHz receiver).",
     "iconSymbol": "battery.75percent",
     "orientations": [
         "horizontal",
@@ -13,6 +13,7 @@
         "BluetoothBatteriesPlugin.swift",
         "BluetoothBatteriesModel.swift",
         "BluetoothBatteriesView.swift",
-        "BluetoothBatteriesPanelView.swift"
+        "BluetoothBatteriesPanelView.swift",
+        "BluetoothBatteriesKeychron.swift"
     ]
 }

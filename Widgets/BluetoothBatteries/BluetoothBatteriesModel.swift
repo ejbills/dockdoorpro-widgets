@@ -30,7 +30,8 @@ struct BluetoothBatteryDevice: Identifiable, Equatable {
     }
 }
 
-/// Reads battery levels in-process: IOKit for Apple HID devices, CoreBluetooth Battery Service (0x180F/0x2A19) for BLE devices.
+/// Reads battery levels in-process: IOKit for Apple HID devices, CoreBluetooth Battery Service (0x180F/0x2A19) for BLE devices,
+/// and the Keychron receiver protocol for Keychron mice on their 2.4 GHz receiver (see BluetoothBatteriesKeychron.swift).
 /// No helper, no Process, no file writes. Uses the host app's Bluetooth permission.
 @MainActor
 @Observable
@@ -43,6 +44,7 @@ final class BluetoothBatteriesModel: NSObject, CBCentralManagerDelegate, CBPerip
     @ObservationIgnored private var peripherals: [CBPeripheral] = []
     @ObservationIgnored private var ble: [UUID: (name: String, percent: Int)] = [:]
     @ObservationIgnored private var lastRefresh: Date = .distantPast
+    @ObservationIgnored private let keychron = KeychronReceivers()
 
     private let batteryService = CBUUID(string: "180F")
     private let batteryLevel = CBUUID(string: "2A19")
@@ -62,6 +64,8 @@ final class BluetoothBatteriesModel: NSObject, CBCentralManagerDelegate, CBPerip
         } else {
             scan()
         }
+        keychron.onChange = { [weak self] in self?.publish() }
+        keychron.refresh()
         publish()
     }
 
@@ -91,7 +95,9 @@ final class BluetoothBatteriesModel: NSObject, CBCentralManagerDelegate, CBPerip
         let rest = ble
             .map { BluetoothBatteryDevice(id: $0.key.uuidString, name: $0.value.name, percent: $0.value.percent) }
             .filter { !appleNames.contains($0.name.lowercased()) }
-        devices = (apple + rest).sorted { ($0.percent, $0.name, $0.id) < ($1.percent, $1.name, $1.id) }
+        let receivers = keychron.readings
+            .map { BluetoothBatteryDevice(id: $0.key, name: $0.value.name, percent: $0.value.percent) }
+        devices = (apple + rest + receivers).sorted { ($0.percent, $0.name, $0.id) < ($1.percent, $1.name, $1.id) }
         updated = Date()
     }
 
