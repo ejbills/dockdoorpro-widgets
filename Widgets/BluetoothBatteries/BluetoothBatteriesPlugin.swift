@@ -5,7 +5,7 @@ final class BluetoothBatteriesPlugin: WidgetPlugin, DockDoorWidgetProvider {
     var id: String { "bluetooth-batteries" }
     var name: String { "Bluetooth Batteries" }
     var iconSymbol: String { "battery.75percent" }
-    var widgetDescription: String { "Battery levels of all your Bluetooth devices, including mice and keyboards the built-in widget misses, like the Logitech MX Master and Keychron." }
+    var widgetDescription: String { "Battery levels of all your Bluetooth devices, including mice and keyboards the built-in widget misses, like the Logitech MX Master and Keychron (also on its 2.4 GHz receiver)." }
     /// One model per widget instance, shared by the dock view and the panel.
     private var storedModel: BluetoothBatteriesModel?
 
