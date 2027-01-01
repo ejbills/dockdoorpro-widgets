@@ -13,7 +13,7 @@ jobs:
     # framework the Ask widget imports.
     runs-on: macos-26
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
       # Folder names, widget.json fields, folder contents (widget.json plus the
       # listed top-level .swift files, nothing else) and the unsafe-API lint over
