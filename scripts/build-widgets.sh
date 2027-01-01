@@ -55,7 +55,7 @@ for WIDGET_DIR in "${WIDGET_DIRS[@]}"; do
     fi
 
     # widget_rules.py validates the folder and prints the id, the principal class,
-    # then one plain source filename per line.
+    # the max slot span, then one plain source filename per line.
     if ! BUILD_INFO=$(python3 "$SCRIPT_DIR/widget_rules.py" build-info "$WIDGET_DIR"); then
         echo "  FAIL: widget breaks the folder rules (see RULE lines above)"
         FAIL_COUNT=$((FAIL_COUNT + 1))
@@ -65,12 +65,14 @@ for WIDGET_DIR in "${WIDGET_DIRS[@]}"; do
 
     WIDGET_ID=""
     PRINCIPAL_CLASS=""
+    MAX_SLOT_SPAN=""
     SOURCE_FILES=()
     LINE_NUMBER=0
     while IFS= read -r line; do
         case $LINE_NUMBER in
             0) WIDGET_ID="$line" ;;
             1) PRINCIPAL_CLASS="$line" ;;
+            2) MAX_SLOT_SPAN="$line" ;;
             *) SOURCE_FILES+=("$WIDGET_DIR/$line") ;;
         esac
         LINE_NUMBER=$((LINE_NUMBER + 1))
@@ -103,6 +105,8 @@ for WIDGET_DIR in "${WIDGET_DIRS[@]}"; do
         -output "$BUNDLE_MACOS/$WIDGET_NAME"
     rm "$BUNDLE_MACOS/${WIDGET_NAME}_arm64" "$BUNDLE_MACOS/${WIDGET_NAME}_x86_64"
 
+    # maxSlotSpan is how the app knows a locally copied bundle supports triple-slot
+    # stacks; marketplace installs get it from manifest.json instead.
     cat > "$BUNDLE_DIR/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -120,6 +124,8 @@ for WIDGET_DIR in "${WIDGET_DIRS[@]}"; do
     <string>BNDL</string>
     <key>CFBundleInfoDictionaryVersion</key>
     <string>6.0</string>
+    <key>maxSlotSpan</key>
+    <integer>${MAX_SLOT_SPAN}</integer>
 </dict>
 </plist>
 PLIST

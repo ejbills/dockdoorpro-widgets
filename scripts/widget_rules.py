@@ -6,8 +6,8 @@ what gets hashed and what gets linted are always the same set of files.
 
 CLI (used by build-widgets.sh):
     widget_rules.py build-info <widget_dir>
-prints the bundle id, principal class and each source filename on its own line,
-or exits non-zero with the rule violations.
+prints the bundle id, principal class, max slot span and each source filename on
+its own line, or exits non-zero with the rule violations.
 """
 import hashlib
 import json
@@ -249,6 +249,7 @@ def main(argv: list[str]) -> int:
         return 1
     print(meta["id"])
     print(meta["principalClass"])
+    print(int(meta.get("maxSlotSpan", 2)))
     for name in sources:
         print(name)
     return 0
